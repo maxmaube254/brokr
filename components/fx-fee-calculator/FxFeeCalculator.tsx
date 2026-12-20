@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { Broker } from "@/lib/types";
 import Header from "@/components/home-two/Header";
 import Footer from "@/components/home-two/Footer";
@@ -72,7 +73,15 @@ const FxFeeCalculator = ({ brokers }: { brokers: Broker[] }) => {
                   </tbody>
                 </table>
               </div>
-              <p className="s-text mb-0 mt-3">Sample rates are used for this estimate. Check the broker review for the latest fee schedule.</p>
+              <p className="s-text mb-0 mt-3">Sample rates are used for this estimate. Check the broker review for the latest fee schedule. This is not financial advice.</p>
+              <div className="d-flex flex-wrap gap-3 mt-4">
+                <Link href="/compare-brokers" className="btn btn-secondary btn-sm fw-semibold">
+                  Compare Brokers <i className="ph ph-arrow-right"></i>
+                </Link>
+                <Link href="/brokers" className="btn btn-outline-primary btn-sm fw-semibold">
+                  All Brokers
+                </Link>
+              </div>
             </div>
           </div>
         </section>

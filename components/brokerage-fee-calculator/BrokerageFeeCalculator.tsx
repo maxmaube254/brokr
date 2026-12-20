@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { Broker } from "@/lib/types";
 import Header from "@/components/home-two/Header";
 import Footer from "@/components/home-two/Footer";
@@ -11,7 +12,8 @@ const BrokerageFeeCalculator = ({ brokers }: { brokers: Broker[] }) => {
   const rows = brokers.slice(0, 5).map((b, i) => {
     const commission = i === 0 ? 0 : trade * 0.0002 * (i + 1);
     const fxFee = trade * 0.001 * (i % 3 === 0 ? 1 : 0.5);
-    return { ...b, commission, fxFee, total: commission + fxFee };
+    const total = commission + fxFee;
+    return { ...b, commission, fxFee, total };
   });
 
   return (
@@ -29,12 +31,20 @@ const BrokerageFeeCalculator = ({ brokers }: { brokers: Broker[] }) => {
         <section className="brokerage-calculator pb-120">
           <div className="container">
             <div className="box-lg mb-60">
-              <h5 className="fw-semibold mb-3">Trade Amount (USD)</h5>
+              <h5 className="fw-semibold mb-3">Stock Trade Amount (USD)</h5>
               <div className="amount-box">
                 <input type="number" min="0" value={amount} onChange={(e) => setAmount(e.target.value)} aria-label="Trade amount in US dollars" />
                 <span className="btn btn-secondary fw-semibold">USD</span>
               </div>
-              <p className="s-text mb-0 mt-3">Sample rates are used for this estimate. Check the broker review for the latest fee schedule.</p>
+              <p className="s-text mb-0 mt-3">Sample rates are used for this estimate. Check the broker review for the latest fee schedule. This is not financial advice.</p>
+              <div className="d-flex flex-wrap gap-3 mt-4">
+                <Link href="/compare-brokers" className="btn btn-secondary btn-sm fw-semibold">
+                  Compare Brokers <i className="ph ph-arrow-right"></i>
+                </Link>
+                <Link href="/brokers" className="btn btn-outline-primary btn-sm fw-semibold">
+                  All Brokers
+                </Link>
+              </div>
             </div>
             <div className="box-lg">
               <h4 className="fw-semibold bb-dashed">Estimated Fees</h4>
