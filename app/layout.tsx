@@ -5,10 +5,9 @@ import Bootstrap from "@/components/Bootstrap";
 import InitAOS from "@/components/shared/Aos";
 
 export const metadata: Metadata = {
-  title: "BrokR - Find Your Perfect Broker",
-  description: "Compare trusted online brokers by fees, platforms, regulation and user reviews.",
+  title: "TradeEdge | Prop Firms, Brokers, Trading Education & Tools",
+  description: "Compare top prop firms and brokers, learn trading with free guides and use free tools like the prop firm calculator and position size calculator.",
 };
-
 type LayoutType = {
   children: React.ReactNode;
 };

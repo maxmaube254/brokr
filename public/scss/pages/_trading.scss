@@ -1,0 +1,76 @@
+// newsletter band on the homepage
+.newsletter-band {
+  max-width: 480px;
+  form {
+    background-color: rgba(var(--neutral-0), 0.1);
+    border: 1px solid rgba(var(--neutral-0), 0.2);
+    border-radius: 30px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    &:focus-within {
+      border: 1px solid rgba(var(--neutral-0), 0.4);
+    }
+    input {
+      background-color: transparent;
+      padding: 4px 12px;
+      width: 100%;
+      color: rgb(var(--neutral-0));
+      &:focus {
+        outline: none;
+      }
+      &::placeholder {
+        color: rgba(var(--neutral-0), 0.8);
+      }
+    }
+    button {
+      flex-shrink: 0;
+      background-color: rgb(var(--secondary));
+      color: rgb(var(--neutral-700));
+      width: 68px;
+      height: 44px;
+      border-radius: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}
+
+// legal and long text pages
+.legal-content {
+  h3 {
+    font-size: 22px;
+    margin-top: 32px;
+    margin-bottom: 12px;
+  }
+  p,
+  li {
+    color: rgb(var(--neutral-500));
+  }
+  ul {
+    list-style: disc;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+}
+
+// small pill labels on cards
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 500;
+  background-color: rgba(var(--primary), 0.08);
+  color: rgb(var(--primary));
+  &.level {
+    background-color: rgba(var(--secondary), 0.15);
+    color: rgb(var(--neutral-700));
+  }
+}

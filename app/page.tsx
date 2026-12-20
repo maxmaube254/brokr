@@ -1,19 +1,19 @@
 import BestBrokers from "@/components/home-two/BestBrokers";
 import CommitedSuccess from "@/components/home-two/CommitedSuccess";
+import CtaBanner from "@/components/home-two/CtaBanner";
 import CustomerFeedback from "@/components/home-two/CustomerFeedback";
-import DownloadApp from "@/components/home-two/DownloadApp";
 import Empower from "@/components/home-two/Empower";
 import Footer from "@/components/home-two/Footer";
 import Header from "@/components/home-two/Header";
 import Hero from "@/components/home-two/Hero";
-import HighestRatedBroker from "@/components/home-two/HighestRatedBroker";
 import SearchTool from "@/components/home-two/SearchTool";
-import { getBrokers } from "@/lib/data";
+import TopPropFirms from "@/components/home-two/TopPropFirms";
+import { getBrokers, getPropFirms } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const brokers = await getBrokers();
+  const [brokers, firms] = await Promise.all([getBrokers(), getPropFirms()]);
   return (
     <>
       <Header />
@@ -21,10 +21,10 @@ export default async function Home() {
         <Hero />
         <SearchTool />
         <Empower />
-        <HighestRatedBroker brokers={brokers} />
-        <CommitedSuccess />
+        <TopPropFirms firms={firms} />
         <BestBrokers brokers={brokers} />
-        <DownloadApp />
+        <CommitedSuccess />
+        <CtaBanner />
         <CustomerFeedback />
       </main>
       <Footer />
