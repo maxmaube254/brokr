@@ -2,31 +2,30 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { formatString } from "@/lib/format";
 import type { Broker } from "@/lib/types";
 import Header from "@/components/home-two/Header";
 import Footer from "@/components/home-two/Footer";
 import PageHero from "@/components/shared/PageHero";
+import OutboundButton from "@/components/shared/OutboundButton";
 
-const rows = [
-  { label: "Minimum Deposit", value: "$0" },
-  { label: "Stock Commission", value: "$0" },
-  { label: "Forex Spread", value: "0.6 pips" },
-  { label: "Inactivity Fee", value: "None" },
-  { label: "Mobile Platform", value: "Yes" },
-  { label: "Investor Protection", value: "Yes" },
+const rows: { label: string; key: keyof Broker }[] = [
+  { label: "Market", key: "category" },
+  { label: "Fee Level", key: "feeLevel" },
+  { label: "Inactivity Fee", key: "inactivityFee" },
+  { label: "Investor Protection", key: "investorProtection" },
+  { label: "Mobile Platform", key: "mobilePlatform" },
 ];
 
 const CompareBrokersTool = ({ brokers }: { brokers: Broker[] }) => {
-  const [selected, setSelected] = useState<string[]>(brokers.slice(0, 3).map((b) => b.title));
+  const [selected, setSelected] = useState<string[]>(brokers.slice(0, 3).map((b) => b.slug));
   const [query, setQuery] = useState("");
 
-  const toggle = (title: string) => {
-    setSelected((prev) => (prev.includes(title) ? prev.filter((t) => t !== title) : prev.length < 3 ? [...prev, title] : prev));
+  const toggle = (slug: string) => {
+    setSelected((prev) => (prev.includes(slug) ? prev.filter((s) => s !== slug) : prev.length < 3 ? [...prev, slug] : prev));
   };
 
-  const shown = brokers.filter((b) => selected.includes(b.title));
-  const filtered = brokers.filter((b) => b.title.toLowerCase().includes(query.toLowerCase()));
+  const shown = brokers.filter((b) => selected.includes(b.slug));
+  const filtered = brokers.filter((b) => b.title.toLowerCase().includes(query.trim().toLowerCase()));
 
   return (
     <>
@@ -44,11 +43,11 @@ const CompareBrokersTool = ({ brokers }: { brokers: Broker[] }) => {
                     <i className="ph ph-magnifying-glass fs-5"></i>
                   </div>
                   <ul className="d-flex flex-column gap-3">
-                    {filtered.map(({ image, title }) => (
-                      <li key={title}>
+                    {filtered.map(({ image, title, slug }) => (
+                      <li key={slug}>
                         <div className="custom-checkbox">
-                          <input type="checkbox" id={`cmp-${formatString(title)}`} checked={selected.includes(title)} onChange={() => toggle(title)} />
-                          <label htmlFor={`cmp-${formatString(title)}`} className="d-flex align-items-center gap-2">
+                          <input type="checkbox" id={`cmp-${slug}`} checked={selected.includes(slug)} onChange={() => toggle(slug)} />
+                          <label htmlFor={`cmp-${slug}`} className="d-flex align-items-center gap-2">
                             <Image src={image} width={28} height={28} alt="" />
                             {title}
                           </label>
@@ -69,11 +68,11 @@ const CompareBrokersTool = ({ brokers }: { brokers: Broker[] }) => {
                           <th className="text-start">
                             <p className="fw-semibold mb-0 text-n700">Feature</p>
                           </th>
-                          {shown.map(({ image, title }) => (
-                            <th key={title} className="text-center">
+                          {shown.map(({ image, title, slug }) => (
+                            <th key={slug} className="text-center">
                               <div className="d-flex flex-column align-items-center gap-2">
                                 <Image src={image} width={40} height={40} alt="" />
-                                <Link href={`/broker-review/${formatString(title)}`} className="fw-semibold text-n700">
+                                <Link href={`/broker-review/${slug}`} className="fw-semibold text-n700">
                                   {title}
                                 </Link>
                               </div>
@@ -86,31 +85,31 @@ const CompareBrokersTool = ({ brokers }: { brokers: Broker[] }) => {
                           <td>
                             <p className="m-text fw-medium mb-0">Rating</p>
                           </td>
-                          {shown.map(({ title, rating }) => (
-                            <td key={title} className="text-center">
+                          {shown.map(({ slug, rating }) => (
+                            <td key={slug} className="text-center">
                               <p className="m-text fw-semibold mb-0">{rating}/5</p>
                             </td>
                           ))}
                         </tr>
-                        {rows.map(({ label, value }) => (
-                          <tr key={label}>
+                        {rows.map(({ label, key }) => (
+                          <tr key={key}>
                             <td>
                               <p className="m-text fw-medium mb-0">{label}</p>
                             </td>
-                            {shown.map(({ title }) => (
-                              <td key={title} className="text-center">
-                                <p className="m-text mb-0">{value}</p>
+                            {shown.map((broker) => (
+                              <td key={broker.slug} className="text-center">
+                                <p className="m-text mb-0">{String(broker[key])}</p>
                               </td>
                             ))}
                           </tr>
                         ))}
                         <tr>
                           <td></td>
-                          {shown.map(({ title }) => (
-                            <td key={title} className="text-center">
-                              <a href="#" className="btn btn-secondary btn-sm fw-semibold">
+                          {shown.map(({ title, slug, affiliateUrl }) => (
+                            <td key={slug} className="text-center">
+                              <OutboundButton href={affiliateUrl} className="btn btn-secondary btn-sm fw-semibold" ariaLabel={`Visit ${title}`}>
                                 Visit Broker
-                              </a>
+                              </OutboundButton>
                             </td>
                           ))}
                         </tr>
