@@ -11,7 +11,7 @@ import Image from "next/image";
 const Hero = ({ title }: { title: string }) => {
   const [openedPopover, setOpenedPopover] = useState<null | number>(null);
   const authorBio =
-    "During my professional career, I have traded many currency pairs on behalf of mutual funds, both as a speculative investment and as a hedging tool; racking up trades worth billions of dollars. I combine that experience with my active role in testing forex broker platforms to steer users to the best brokers for their needs.";
+    "Adam Nasli is a CFA charterholder and trading coach. He tests broker platforms and reviews prop firm rules so traders can pick the right account with clear risk limits.";
   return (
     <section className="hero-breadcrumb-two overflow-visible">
       <Image className="hero-el one" src={heroEl} alt="" />
@@ -60,15 +60,16 @@ const Hero = ({ title }: { title: string }) => {
                       <p className="m-text mb-4">{authorBio}</p>
                       <p>
                         Learn more about{" "}
-                        <Link href="/about-us" className="text-primary">
+                        <a href="#" className="text-primary">
                           Our Methodology
-                        </Link>
+                        </a>
                       </p>
                     </div>
                   )}
                 </OutsideClickHandler>
               </div>
               <div className="vr d-none d-sm-block opacity-25 bg-white"></div>
+
               <div className="position-relative">
                 <div onClick={() => setOpenedPopover((p) => (p == 2 ? null : 2))} data-bs-trigger="hover focus" role="button" className="d-flex align-items-center gap-4">
                   <Image src={user2} width="56" height="56" className="rounded-circle" alt="" />
@@ -93,9 +94,9 @@ const Hero = ({ title }: { title: string }) => {
                       <p className="m-text mb-4">{authorBio}</p>
                       <p>
                         Learn more about{" "}
-                        <Link href="/about-us" className="text-primary">
+                        <a href="#" className="text-primary">
                           Our Methodology
-                        </Link>
+                        </a>
                       </p>
                     </div>
                   )}
@@ -107,7 +108,7 @@ const Hero = ({ title }: { title: string }) => {
                   <div className="text-white">
                     <p className="m-text mb-1 text-white">Updated</p>
                     <h5 className="fw-semibold text-white d-flex align-items-center gap-1">
-                      <span className="text-white">2w ago </span> <i className="ph ph-caret-down"></i>
+                      <span className="text-white">Monthly </span> <i className="ph ph-caret-down"></i>
                     </h5>
                   </div>
                 </div>
@@ -117,7 +118,7 @@ const Hero = ({ title }: { title: string }) => {
                       <h4 className="fw-semibold mb-4">Always up to date</h4>
                       <p className="m-text bb-n40">Our experts continuously verify broker data to provide the most up-to-date information.</p>
                       <p>
-                        Last updated on <span className="fw-medium">May 13, 2024</span>
+                        Last updated on <span className="fw-medium">December 1, 2026</span>
                       </p>
                     </div>
                   )}
