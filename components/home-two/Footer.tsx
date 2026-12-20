@@ -1,8 +1,8 @@
 import Image from "next/image";
 import React from "react";
-import Logo from "@/public/images/logo.png";
 import Link from "next/link";
 import NewsletterForm from "../shared/NewsletterForm";
+import Logo from "../shared/Logo";
 
 const socials = ["ph-facebook-logo", "ph-twitter-logo", "ph-pinterest-logo", "ph-twitch-logo", "ph-linkedin-logo"];
 
@@ -13,11 +13,11 @@ const Footer = () => {
         <div className="row g-3 pb-120">
           <div className="col-md-6 col-lg-4 d-flex align-items-center">
             <Link href="/" className="d-inline-flex">
-              <Image src={Logo} alt="BrokR" />
+              <Logo />
             </Link>
           </div>
           <div className="col-md-6 col-lg-4 d-flex align-items-center">
-            <h4 className="text-white fw-semibold text-center">Get in Touch with Support Team</h4>
+            <h4 className="text-white fw-semibold text-center">Questions about prop firms or brokers?</h4>
           </div>
           <div className="col-md-6 col-lg-4 d-flex justify-content-lg-end">
             <Link href="/contact-us" className="btn btn-secondary fw-semibold d-inline-flex align-items-center gap-2">
@@ -39,7 +39,7 @@ const Footer = () => {
                 <div className="icon-box">
                   <i className="ph ph-envelope-open"></i>
                 </div>
-                <p className="text-white m-text">info@brokr.com</p>
+                <p className="text-white m-text">support@tradeedge.com</p>
               </div>
               <div className="d-flex align-items-center gap-3">
                 <div className="icon-box">
@@ -49,6 +49,7 @@ const Footer = () => {
               </div>
             </div>
           </div>
+
           <div className="col-md-6 col-xl-3">
             <h4 className="text-white mb-3 mb-lg-4 fw-semibold">Quick Link</h4>
             <ul className="d-flex flex-column gap-2 text-n30">
@@ -58,69 +59,77 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link className="menu-link" href="/about-us">
-                  About Us
+                <Link className="menu-link" href="/prop-firms">
+                  Prop Firms
+                </Link>
+              </li>
+              <li>
+                <Link className="menu-link" href="/brokers">
+                  Brokers
+                </Link>
+              </li>
+              <li>
+                <Link className="menu-link" href="/tools">
+                  Trading Tools
+                </Link>
+              </li>
+              <li>
+                <Link className="menu-link" href="/education">
+                  Trading Education
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div className="col-md-6 col-xl-3">
+            <h4 className="text-white mb-3 mb-lg-4 fw-semibold">Learn &amp; Compare</h4>
+            <ul className="d-flex flex-column gap-2 text-n30">
+              <li>
+                <Link className="menu-link" href="/compare-prop-firms">
+                  Compare Prop Firms
                 </Link>
               </li>
               <li>
                 <Link className="menu-link" href="/compare-brokers">
-                  Broker Comparision
+                  Compare Brokers
                 </Link>
               </li>
               <li>
-                <Link className="menu-link" href="/faqs">
-                  FAQs
+                <Link className="menu-link" href="/prop-firm-calculator">
+                  Prop Firm Calculator
                 </Link>
               </li>
               <li>
-                <Link className="menu-link" href="/blog">
-                  Blog
+                <Link className="menu-link" href="/find-my-match">
+                  Find My Match
+                </Link>
+              </li>
+              <li>
+                <Link className="menu-link" href="/about-us">
+                  About Us
                 </Link>
               </li>
             </ul>
           </div>
-          <div className="col-md-6 col-xl-3">
-            <h4 className="text-white mb-3 mb-lg-4 fw-semibold">More Link</h4>
-            <ul className="d-flex flex-column gap-2 text-n30">
-              <li>
-                <Link className="menu-link" href="/contact-us">
-                  Help &amp; Support
-                </Link>
-              </li>
-              <li>
-                <Link className="menu-link" href="/contact-us">
-                  Privacy policy
-                </Link>
-              </li>
-              <li>
-                <Link className="menu-link" href="/contact-us">
-                  Terms &amp; Conditions
-                </Link>
-              </li>
-              <li>
-                <Link className="menu-link" href="/contact-us">
-                  Contact Us
-                </Link>
-              </li>
-              <li>
-                <Link className="menu-link" href="/sign-up">
-                  Sign Up
-                </Link>
-              </li>
-            </ul>
-          </div>
+
           <div className="col-md-6 col-xl-3">
             <h4 className="text-white mb-3 mb-lg-4 fw-semibold">Newsletter</h4>
-            <p className="text-n30 m-text mb-32">Subscribe our newsletter to get our latest update &amp; news</p>
+            <p className="text-n30 m-text mb-32">Get free prop firm deals, challenge tips and new reviews in your inbox.</p>
             <NewsletterForm />
           </div>
         </div>
-        <div className="row g-3 g-md-0 copyright">
+        <div className="row g-3">
+          <div className="col-12">
+            <p className="s-text text-n30 mb-0">
+              Affiliate disclosure: TradeEdge may earn a commission when you open an account or buy a challenge through links on this site. This does not change our ratings or rankings. Trading involves risk.
+            </p>
+          </div>
+        </div>
+        <div className="row g-3 g-md-0 copyright align-items-center">
           <div className="col-md-6">
-            <p className="m-text text-n30">
-              Copyright © 2024{" "}
+            <p className="m-text text-n30 mb-0">
+              Copyright © 2026{" "}
               <Link href="/" className="text-secondary">
-                BrokR
+                TradeEdge
               </Link>
               . All rights reserved.
             </p>
@@ -135,6 +144,22 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
+          </div>
+          <div className="col-12 pt-3">
+            <div className="d-flex flex-wrap gap-3">
+              <Link href="/affiliate-disclosure" className="s-text text-n30">
+                Affiliate Disclosure
+              </Link>
+              <Link href="/privacy-policy" className="s-text text-n30">
+                Privacy Policy
+              </Link>
+              <Link href="/terms-and-conditions" className="s-text text-n30">
+                Terms &amp; Conditions
+              </Link>
+              <Link href="/faqs" className="s-text text-n30">
+                FAQs
+              </Link>
+            </div>
           </div>
         </div>
       </div>
