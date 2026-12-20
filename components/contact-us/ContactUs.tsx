@@ -6,7 +6,7 @@ import ContactForm from "@/components/shared/ContactForm";
 
 const contacts = [
   { icon: "ph-phone-call", title: "Call Us", value: "(316) 555-0116", href: "tel:+13165550116" },
-  { icon: "ph-envelope-open", title: "Email Us", value: "info@brokr.com", href: "mailto:info@brokr.com" },
+  { icon: "ph-envelope-open", title: "Email Us", value: "support@tradeedge.com", href: "mailto:support@tradeedge.com" },
   { icon: "ph-map-pin", title: "Visit Us", value: "123 Main Street, City, Country", href: "#" },
 ];
 
@@ -15,7 +15,7 @@ const ContactUs = () => {
     <>
       <Header />
       <main>
-        <PageHero title="Contact Us" crumb="Contact Us" description="Questions about brokers, reviews or our tools? Send us a message." />
+        <PageHero title="Contact Us" crumb="Contact Us" description="Questions about prop firms, brokers, reviews or our tools? Send us a message." />
         <section className="pt-120 pb-120">
           <div className="container">
             <div className="row g-4 mb-60">
@@ -59,7 +59,7 @@ const ContactUs = () => {
                       <p className="m-text fw-medium mb-0">Closed</p>
                     </li>
                   </ul>
-                  <p className="m-text mb-0">We answer most emails within one business day. For urgent account questions, call us during office hours.</p>
+                  <p className="m-text mb-0">We answer most emails within one business day. For questions about a firm or broker, include the name and the country where you live so we can help faster.</p>
                 </div>
               </div>
             </div>

@@ -4,12 +4,14 @@ import Footer from "@/components/home-two/Footer";
 import PageHero from "@/components/shared/PageHero";
 
 const faqs = [
-  { q: "How do I use your comparison tool?", a: "Open the compare page, pick up to three brokers and review fees, platforms, regulation and user ratings side by side." },
-  { q: "Are your comparisons unbiased?", a: "Yes. Rankings use the same criteria for every broker. Some links are affiliate links, but they do not change the scores." },
-  { q: "How do you make money?", a: "We may earn a commission when you open an account through a link on our site. This is free for you." },
-  { q: "Can I trust the security of your platform?", a: "We never ask for your brokerage password. We only store the details you give us for alerts and saved lists." },
-  { q: "How often do you update broker data?", a: "Our team checks fees and product details every month and after any major broker announcement." },
-  { q: "Do you recommend specific brokers?", a: "We show the brokers that score highest for each category. The final choice is always yours." },
+  { q: "How does TradeEdge make money?", a: "We earn a commission when you open a broker account or buy a prop firm challenge through a link on our site. This is free for you, and it never changes our ratings or the order of our lists." },
+  { q: "What is a prop firm?", a: "A prop firm (proprietary trading firm) lets you trade firm capital for a fee. You pass an evaluation with a profit target and loss limits, then trade a funded account and keep a share of the profit, often 70% to 95%." },
+  { q: "How do I choose a prop firm?", a: "Compare four things: the total funding, the profit split, the challenge fee and the loss rules (daily loss, max loss and payout terms). Use our Compare Prop Firms tool and the Prop Firm Calculator to see the numbers in real money." },
+  { q: "Do you test prop firm accounts with real money?", a: "No. We check the public rulebook, the fee page and recent trader feedback. We do not pay for challenges with real money, so always read the current rules on the firm website before you pay." },
+  { q: "Is funded trading risky?", a: "Yes. Prop firm challenges are paid evaluations, and most traders do not pass them. You can lose your fee with no return. Only pay for a challenge with money you can afford to lose." },
+  { q: "How do you score brokers and prop firms?", a: "We use the same checklist for every firm: fees, rules and payout terms, platform quality, regulation and user feedback. Each firm gets a rating out of 5." },
+  { q: "How often do you update firm data?", a: "Our team checks fees, rules and payout terms every month and after any major announcement from a firm. Rules can change at any time, so confirm the current terms before you pay." },
+  { q: "Is the information on this site financial advice?", a: "No. Everything on TradeEdge is general information. We do not know your personal goals or risk level. Always do your own research and never risk money you cannot afford to lose." },
 ];
 
 const Faqs = () => {
@@ -17,7 +19,7 @@ const Faqs = () => {
     <>
       <Header />
       <main>
-        <PageHero title="FAQs" crumb="FAQs" description="Answers to the most common questions about BrokR and our broker data." />
+        <PageHero title="FAQs" crumb="FAQs" description="Answers to the most common questions about TradeEdge, prop firms and brokers." />
         <section className="faq pt-120 pb-120">
           <div className="container">
             <div className="row justify-content-center">
