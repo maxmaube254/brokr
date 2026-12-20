@@ -1,0 +1,78 @@
+// buttons
+.btn {
+  border-radius: 50px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition-duration: 300ms;
+  i {
+    font-size: 1.1rem;
+  }
+}
+
+.btn-primary {
+  background-color: rgb(var(--primary));
+  border-color: rgb(var(--primary));
+  color: rgb(var(--neutral-0));
+  &:hover,
+  &:focus {
+    background-color: rgb(var(--secondary));
+    border-color: rgb(var(--secondary));
+    color: rgb(var(--neutral-700));
+  }
+}
+
+.btn-secondary {
+  background-color: rgb(var(--secondary));
+  border-color: rgb(var(--secondary));
+  color: rgb(var(--neutral-700));
+  &:hover,
+  &:focus {
+    background-color: rgb(var(--primary));
+    border-color: rgb(var(--primary));
+    color: rgb(var(--neutral-0));
+  }
+}
+
+.btn-outline-secondary {
+  background-color: transparent;
+  border: 1px solid rgb(var(--secondary));
+  color: rgb(var(--neutral-700));
+  &:hover,
+  &:focus {
+    background-color: rgb(var(--secondary));
+    border-color: rgb(var(--secondary));
+    color: rgb(var(--neutral-700));
+  }
+}
+
+.btn-outline-primary {
+  background-color: transparent;
+  border: 1px solid rgb(var(--primary));
+  color: rgb(var(--primary));
+  &:hover,
+  &:focus {
+    background-color: rgb(var(--primary));
+    border-color: rgb(var(--primary));
+    color: rgb(var(--neutral-0));
+  }
+}
+
+.btn-sm {
+  padding: 6px 16px;
+  font-size: 14px;
+}
+
+.arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: rgb(var(--secondary));
+  transition-duration: 300ms;
+}
