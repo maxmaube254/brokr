@@ -10,9 +10,10 @@ export const dynamic = "force-dynamic";
 
 type SearchParams = { q?: string; type?: string };
 
-export default async function SearchPage({ searchParams }: { searchParams: SearchParams }) {
-  const q = (searchParams.q ?? "").trim();
-  const type = (searchParams.type ?? "all").toLowerCase();
+export default async function SearchPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  const sp = await searchParams;
+  const q = String(sp.q ?? "").trim();
+  const type = String(sp.type ?? "all").toLowerCase();
   const key = q.toLowerCase();
   const [brokers, firms, articles] = await Promise.all([getBrokers(), getPropFirms(), getArticles()]);
 

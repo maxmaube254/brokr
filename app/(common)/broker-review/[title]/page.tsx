@@ -5,8 +5,9 @@ import { getBroker, getBrokers } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: { title: string } }): Promise<Metadata> {
-  const broker = await getBroker(params.title);
+export async function generateMetadata({ params }: { params: Promise<{ title: string }> }): Promise<Metadata> {
+  const { title } = await params;
+  const broker = await getBroker(title);
   if (!broker) return { title: "Broker Review | TradeEdge" };
   return {
     title: `${broker.title} Review 2026 | Fees, Platforms & Safety | TradeEdge`,
@@ -14,9 +15,10 @@ export async function generateMetadata({ params }: { params: { title: string } }
   };
 }
 
-export default async function BrokerReviewPage({ params }: { params: { title: string } }) {
+export default async function BrokerReviewPage({ params }: { params: Promise<{ title: string }> }) {
+  const { title } = await params;
   const brokers = await getBrokers();
-  const broker = brokers.find((b) => b.slug === params.title.toLowerCase());
+  const broker = brokers.find((b) => b.slug === title.toLowerCase());
   if (!broker) notFound();
   return <BrokerReview broker={broker} brokers={brokers} />;
 }

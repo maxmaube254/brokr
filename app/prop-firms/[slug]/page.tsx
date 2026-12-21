@@ -5,8 +5,9 @@ import { getPropFirm, getPropFirms } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const firm = await getPropFirm(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const firm = await getPropFirm(slug);
   if (!firm) return { title: "Prop Firm Review | TradeEdge" };
   return {
     title: `${firm.name} Review 2026 | Funding, Rules & Payouts | TradeEdge`,
@@ -14,9 +15,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default async function PropFirmReviewPage({ params }: { params: { slug: string } }) {
+export default async function PropFirmReviewPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   const firms = await getPropFirms();
-  const firm = firms.find((f) => f.slug === params.slug.toLowerCase());
+  const firm = firms.find((f) => f.slug === slug.toLowerCase());
   if (!firm) notFound();
   return <PropFirmReview firm={firm} firms={firms} />;
 }
